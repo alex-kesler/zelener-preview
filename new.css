@@ -290,6 +290,14 @@ h3 { font-size: var(--t-l); line-height: 1.2; letter-spacing: -.03em; }
 .lead { font-size: var(--t-m); line-height: 1.55; text-wrap: pretty; }
 .home .lead { max-width: 25em; text-wrap: balance; }
 .kit p { font-size: 17px; }
+/* На главной свободен один котёнок: фото слева, текст справа */
+@media (min-width: 701px) {
+  .grid.two .kit:only-child { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr repeat(2, auto) 1fr; column-gap: clamp(32px, 6vw, 96px); justify-items: start; }
+  .grid.two .kit:only-child img { grid-area: 1 / 1 / -1 / 2; }
+  .grid.two .kit:only-child > :not(img) { grid-column: 2; }
+  .grid.two .kit:only-child h3 { align-self: end; margin-top: 0; }
+  .grid.two .kit:only-child .btn { align-self: start; }
+}
 figcaption, .breed dt, .tag { font: 500 var(--t-s)/1.45 var(--body); }
 .breed dd, .ways b { font: 600 var(--t-l)/1.2 var(--body); letter-spacing: -.03em; }
 .ways b { font-size: var(--t-m); letter-spacing: -.01em; }
